@@ -151,9 +151,9 @@ async function main() {
 
   // 머리: 지침 판, 최근 변경
   fetch(url('VERSION')).then(r => r.text()).then(v => $('ver').textContent = '지침 판 ' + v.trim()).catch(() => $('ver').textContent = '지침 판 확인 안 됨');
-  fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?per_page=1`).then(r => r.json()).then(c => {
-    const d = new Date(c[0].commit.author.date);
-    $('upd').textContent = `최근 변경 ${d.getMonth() + 1}/${d.getDate()} · ${c[0].commit.message.split('\n')[0].replace(/^지침 [\d.-]+:\s*/, '').slice(0, 40)}…`;
+  fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?per_page=20`).then(r => r.json()).then(cs => {
+    const c = cs.find(x => /^지침 /.test(x.commit.message)) || cs[0], d = new Date(c.commit.author.date);
+    $('upd').textContent = `지침 바뀐 날 ${d.getMonth() + 1}/${d.getDate()} · ${c.commit.message.split('\n')[0].replace(/^지침 [\d.-]+:\s*/, '').slice(0, 40)}…`;
   }).catch(() => $('upd').textContent = '최근 변경 확인 안 됨');
 
   // 기준 샘플 = 샘플/ 바로 아래 html 중 버전이 가장 높은 것
