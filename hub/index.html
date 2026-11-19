@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어휘쑥쑥 집필 자료실</title>
+<meta name="description" content="이주배경 중학교 수학 한국어 어휘 콘텐츠 집필진 공통 저장소(지침·기준 샘플·자료)와 소인수분해 프로토타입을 한곳에서 보는 페이지">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--sub:#5b6b8c;--line:#dfe5ef;--blue:#2f6fe4;--blue2:#e9f0ff;--teal:#159b8a;--teal2:#e3f6f3;--orange:#f58a1f;--orange2:#fff3e3;--shadow:0 2px 10px rgba(20,40,80,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121826;--card:#1a2233;--ink:#e7ecf6;--sub:#a3b1cc;--line:#2c3650;--blue:#6c9bff;--blue2:#1f2c4a;--teal:#4fd1bf;--teal2:#15302d;--orange:#ffab52;--orange2:#3a2a14;--shadow:none}}
+:root[data-theme="dark"]{--bg:#121826;--card:#1a2233;--ink:#e7ecf6;--sub:#a3b1cc;--line:#2c3650;--blue:#6c9bff;--blue2:#1f2c4a;--teal:#4fd1bf;--teal2:#15302d;--orange:#ffab52;--orange2:#3a2a14;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 56px}
+header{background:linear-gradient(135deg,#1c3f8f,#2f6fe4 60%,#19a594);color:#fff;padding:34px 0 28px}
+header .wrap{padding-bottom:0}
+.kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 14px;font-size:14px;font-weight:700}
+h1{margin:12px 0 6px;font-size:clamp(26px,5vw,36px);line-height:1.25}
+header p{margin:0;font-size:16.5px;opacity:.95}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:#fff;color:#1d2433;border-radius:10px;padding:5px 12px;font-weight:800;font-size:14.5px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.toc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+h2{margin:0 0 10px;font-size:21px}
+.sub{color:var(--sub);font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.item .t{font-weight:800;font-size:15.5px}
+.item .d{color:var(--sub);font-size:13.5px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.acts a,.acts button{font:inherit;font-size:14px;font-weight:700;text-decoration:none;border-radius:9px;padding:5px 12px;border:0;cursor:pointer;background:var(--blue);color:#fff}
+.acts .g{background:var(--teal)}
+.acts .o{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.hero{display:grid;grid-template-columns:1fr;gap:12px}
+.hero .item{background:var(--blue2);border-color:transparent;padding:16px 18px}
+.hero .item .t{font-size:19px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--orange2);color:var(--orange);margin-left:6px;vertical-align:middle}
+.msg{color:var(--sub);font-size:15px}
+.err{background:var(--orange2);border-radius:12px;padding:12px 14px}
+/* 문서 읽기 */
+#reader{position:fixed;inset:0;background:rgba(10,18,35,.55);display:none;z-index:50}
+#reader.on{display:block}
+#reader .pane{position:absolute;inset:3vh 3vw;background:var(--card);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+#reader .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+#reader .bar b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reader .bar a,#reader .bar button{font:inherit;font-size:14px;font-weight:700;border-radius:9px;padding:5px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
+#doc{overflow:auto;padding:18px clamp(16px,4vw,48px) 60px;font-size:15.5px}
+#doc h1{font-size:26px}#doc h2{font-size:21px;margin-top:28px;border-bottom:1px solid var(--line);padding-bottom:4px}#doc h3{font-size:17px}
+#doc table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+#doc th,#doc td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+#doc code{background:var(--bg);border-radius:5px;padding:1px 5px;font-size:.92em}
+#doc pre{background:var(--bg);border-radius:10px;padding:12px;overflow-x:auto}
+#doc pre code{padding:0}
+footer{color:var(--sub);font-size:13.5px;text-align:center;margin-top:28px}
+@media (max-width:640px){#reader .pane{inset:0;border-radius:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="kicker">이주배경 중학교 교과 적응 수학 한국어 어휘 콘텐츠</span>
+  <h1>어휘쑥쑥 집필 자료실</h1>
+  <p>집필진 공통 저장소의 지침·기준 샘플·자료와 소인수분해 프로토타입을 한곳에서 봅니다. 저장소에 새로 올린 파일은 이 페이지에 저절로 나타납니다.</p>
+  <div class="meta"><span id="ver">지침 판 불러오는 중…</span><span id="upd">최근 변경 확인 중…</span></div>
+</div></header>
+<div class="wrap">
+  <nav class="toc">
+    <a href="#s-sample">기준 샘플</a><a href="#s-guide">지침</a><a href="#s-data">자료</a><a href="#s-video">영상 견본</a><a href="#s-old">지난 샘플</a><a href="#s-proto">소인수분해 프로토타입</a><a href="#s-tools">도구</a>
+  </nav>
+
+  <section id="s-sample"><h2>기준 샘플</h2>
+    <p class="sub">새 차시는 이 샘플을 바탕으로 만듭니다. 화면은 브라우저에서 바로 넘겨 볼 수 있고, pptx는 내려받아 봅니다.</p>
+    <div id="sample" class="hero"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <section id="s-guide"><h2>지침</h2>
+    <p class="sub">‘읽기’를 누르면 이 페이지 안에서 문서를 엽니다.</p>
+    <div id="guide" class="grid"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <section id="s-data"><h2>자료</h2>
+    <p class="sub">60차시 목록, 학습 어휘 목록, 단계별 구성 가이드 등입니다.</p>
+    <div id="data" class="grid"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <section id="s-video"><h2>영상 견본</h2>
+    <p class="sub">컷 영상을 만드는 견본 화면과 완성 영상, 인물 그림입니다.</p>
+    <div id="video" class="grid"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <section id="s-old"><h2>지난 샘플</h2>
+    <p class="sub">기준 샘플이 바뀌어 온 기록입니다. 새 차시에는 쓰지 않습니다.</p>
+    <div id="old" class="grid"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <section id="s-proto"><h2>소인수분해 프로토타입</h2>
+    <p class="sub">10월부터 이 사이트에 올려 온 소인수분해 차시 시안과 검토 페이지입니다.</p>
+    <div id="proto" class="grid"></div>
+  </section>
+
+  <section id="s-tools"><h2>도구</h2>
+    <p class="sub">pptx·스토리보드를 만드는 도구와 최신 지침 받기 스크립트입니다. 보통은 Claude Code가 저장소에서 직접 씁니다.</p>
+    <div id="tools" class="grid"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <footer>원본: <a href="https://github.com/j333333766-hub/ksl-math-vocab-kit">ksl-math-vocab-kit 저장소</a> · <a href="https://github.com/j333333766-hub/math-korean-vocab-sample">math-korean-vocab-sample 저장소</a></footer>
+</div>
+
+<div id="reader" role="dialog" aria-modal="true" aria-label="문서 읽기"><div class="pane">
+  <div class="bar"><b id="rtitle"></b><a id="rraw" target="_blank" rel="noopener">원문</a><button type="button" id="rclose">닫기</button></div>
+  <div id="doc"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const OWNER = 'j333333766-hub', REPO = 'ksl-math-vocab-kit', BRANCH = 'main';
+const SITE = `https://${OWNER}.github.io/${REPO}/`;          // 저장소 파일을 그대로 보여 주는 주소(GitHub Pages)
+const GH = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/`;
+const enc = p => p.split('/').map(encodeURIComponent).join('/');
+const url = p => SITE + enc(p);
+const base = p => p.split('/').pop();
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = id => document.getElementById(id);
+
+function card(title, desc, acts) {
+  return `<div class="item"><div class="t">${title}</div>${desc ? `<div class="d">${desc}</div>` : ''}<div class="acts">${acts.join('')}</div></div>`;
+}
+const open = (p, label = '화면 열기', cls = '') => `<a class="${cls}" href="${url(p)}" target="_blank" rel="noopener">${label}</a>`;
+const down = (p, label) => `<a class="o" href="${url(p)}" download>${label}</a>`;
+const read = (p, label = '읽기') => `<button type="button" data-md="${esc(p)}">${label}</button>`;
+const gh = p => `<a class="o" href="${(/\.[a-z0-9]+$/i.test(p) ? GH : GH.replace('/blob/', '/tree/')) + enc(p)}" target="_blank" rel="noopener">GitHub</a>`;
+
+// 버전 비교: v6-6 > v6-5 > … (07_소인수분해(샘플).html 같은 옛 이름은 가장 오래된 것으로)
+const verKey = p => { const m = base(p).match(/v(\d+)(?:-(\d+))?/); return m ? (+m[1]) * 1000 + (+(m[2] || 0)) : 0; };
+
+async function main() {
+  let tree;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
+    if (!r.ok) throw new Error(r.status);
+    tree = (await r.json()).tree.filter(x => x.type === 'blob');
+  } catch (e) {
+    const m = `<div class="err">저장소 목록을 불러오지 못했습니다(${esc(e.message)}). 잠시 뒤 새로 고침하거나 <a href="https://github.com/${OWNER}/${REPO}">GitHub 저장소</a>에서 보세요.</div>`;
+    ['sample', 'guide', 'data', 'video', 'old', 'tools'].forEach(id => $(id).innerHTML = m);
+    return;
+  }
+  const files = tree.map(x => x.path), size = Object.fromEntries(tree.map(x => [x.path, x.size]));
+  const has = p => files.includes(p);
+
+  // 머리: 지침 판, 최근 변경
+  fetch(url('VERSION')).then(r => r.text()).then(v => $('ver').textContent = '지침 판 ' + v.trim()).catch(() => $('ver').textContent = '지침 판 확인 안 됨');
+  fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?per_page=1`).then(r => r.json()).then(c => {
+    const d = new Date(c[0].commit.author.date);
+    $('upd').textContent = `최근 변경 ${d.getMonth() + 1}/${d.getDate()} · ${c[0].commit.message.split('\n')[0].replace(/^지침 [\d.-]+:\s*/, '').slice(0, 40)}…`;
+  }).catch(() => $('upd').textContent = '최근 변경 확인 안 됨');
+
+  // 기준 샘플 = 샘플/ 바로 아래 html 중 버전이 가장 높은 것
+  const sHtml = files.filter(p => /^샘플\/[^/]+\.html$/.test(p)).sort((a, b) => verKey(b) - verKey(a));
+  const cur = sHtml[0], stem = cur ? cur.replace(/\.html$/, '') : '';
+  if (cur) {
+    const acts = [open(cur, '화면 넘겨 보기')];
+    if (has(stem + '.pptx')) acts.push(down(stem + '.pptx', `검토용 pptx (${kb(size[stem + '.pptx'])})`));
+    if (has(stem + '_스토리보드.pptx')) acts.push(down(stem + '_스토리보드.pptx', `스토리보드 pptx (${kb(size[stem + '_스토리보드.pptx'])})`));
+    if (has(stem + '_스토리보드.json')) acts.push(open(stem + '_스토리보드.json', '스토리보드 메모(json)', 'o'));
+    $('sample').innerHTML = card(`${esc(base(stem))}<span class="badge">기준 샘플</span>`, '인트로 → 오늘의 어휘 → 뜻 알아보기 → 교과서 맛보기 → 연습하기 → 정리하기 → 아웃트로. html은 업체가 다시 만드는 원고이고, 스토리보드 pptx가 업체 전달용 본보기입니다.', acts);
+  } else $('sample').innerHTML = '<p class="msg">샘플이 없습니다.</p>';
+
+  // 지난 샘플
+  $('old').innerHTML = sHtml.slice(1).map(p => {
+    const s = p.replace(/\.html$/, ''), acts = [open(p)];
+    for (const q of [s + '.pptx', s + '_스토리라인.pptx', s + '_스토리보드.pptx']) if (has(q)) acts.push(down(q, `${q.includes('스토리보드') ? '스토리보드' : '검토용'} pptx (${kb(size[q])})`));
+    return card(esc(base(s)), '', acts);
+  }).join('') || '<p class="msg">없습니다.</p>';
+
+  // 지침
+  const G = [['먼저 읽기(선생님용).md', '처음 오신 선생님이 먼저 읽는 안내'], ['CLAUDE.md', '공통 작업 지침 전문(Claude Code가 따르는 규칙)'], ['CHANGELOG.md', '지침이 바뀐 점(최근 것이 위)'], ['README.md', '저장소 안내']];
+  $('guide').innerHTML = G.filter(([p]) => has(p)).map(([p, d]) => card(esc(p.replace(/\.md$/, '').replace('CLAUDE', '공통 작업 지침 (CLAUDE)').replace('CHANGELOG', '바뀐 점 (CHANGELOG)')), d, [read(p), gh(p)])).join('')
+    + (has('샘플/화면 캡처/00_목록.md') ? card('샘플 화면 캡처 목록', '옛 샘플의 화면별 캡처', [read('샘플/화면 캡처/00_목록.md'), gh('샘플/화면 캡처')]) : '');
+
+  // 자료
+  $('data').innerHTML = files.filter(p => p.startsWith('자료/')).sort().map(p => {
+    const n = esc(base(p)), d = kb(size[p]);
+    if (p.endsWith('.md')) return card(n, d, [read(p), gh(p)]);
+    if (p.endsWith('.json')) return card(n, d, [open(p, '열기', 'o'), gh(p)]);
+    return card(n, d, [down(p, '내려받기')]);
+  }).join('');
+
+  // 영상 견본
+  const vids = files.filter(p => /^도구\/영상\/견본\/.+\.html$/.test(p)).map(p => card(esc(base(p).replace(/\.html$/, '')), '견본 화면(컷 영상 원본)', [open(p, '열기')]));
+  const mp4 = files.filter(p => /^샘플\/media\/.+\.mp4$/.test(p)).map(p => card(esc(base(p)), '완성 영상 ' + kb(size[p]), [open(p, '재생', 'g')]));
+  const ppl = files.filter(p => /^도구\/영상\/인물\/.+\.png$/.test(p));
+  const pplCard = ppl.length ? card(`인물 그림 ${ppl.length}개`, ppl.map(p => esc(base(p).replace(/\.png$/, ''))).join(', '), [gh('도구/영상/인물')]) : '';
+  $('video').innerHTML = vids.concat(mp4).join('') + pplCard || '<p class="msg">없습니다.</p>';
+
+  // 도구
+  $('tools').innerHTML = files.filter(p => /^도구\/[^/]+\.ps1$|^도구\/스토리라인\//.test(p)).sort().map(p => card(esc(p.replace(/^도구\//, '')), kb(size[p]), [gh(p)])).join('');
+}
+
+// 소인수분해 프로토타입(이 사이트)
+const P = [
+  ['../', '소인수분해 차시 시안 (단독판)', '컷별 영상 대본과 제작 메모가 있는 첫 공개 시안'],
+  ['../review/', '프로토타입 검토 요청', '집필진·교수님 검토 의견을 받던 안내 페이지'],
+  ['../prototype/v6-3/', '샘플 v6-3', '정리하기 1쪽 1낱말(11/5)'],
+  ['../prototype/v6-2/', '샘플 v6-2', '10/29 단톡 의견 반영(11/1)'],
+  ['../prototype/v6-1/', '샘플 v6-1', '정리하기 대답 문장(10/29)'],
+  ['../prototype/v4/', '샘플 v4', ''], ['../prototype/v3/', '샘플 v3', ''], ['../prototype/v2/', '시안 v2', ''], ['../prototype/1019/', '시안 10/19', '확정 플로우 5단계'], ['../prototype/', '시안 첫 판', ''],
+  ['../prototype/compare.html', '샘플 비교', '판끼리 화면 비교'], ['../prototype/types.html', '인터랙티브 유형 보기', ''],
+  ['../tutorial/', '쑥쑥이와 한 걸음씩', '소인수분해 튜토리얼판'], ['../task/', '문제에서 쓰는 말 1~6차시 (초안)', ''], ['../training/', '클로드 코드 집필 연수', '집필진 연수 페이지']
+];
+$('proto').innerHTML = P.map(([h, t, d]) => card(esc(t), esc(d), [`<a href="${h}" target="_blank" rel="noopener">열기</a>`])).join('');
+
+// 문서 읽기
+const KIT_RAW = p => url(p);
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-md]'); if (!b) return;
+  const p = b.dataset.md;
+  $('rtitle').textContent = p; $('rraw').href = GH + enc(p); $('doc').innerHTML = '<p class="msg">불러오는 중…</p>'; $('reader').classList.add('on');
+  try {
+    const t = await (await fetch(KIT_RAW(p))).text();
+    $('doc').innerHTML = window.marked ? marked.parse(t) : '<pre>' + esc(t) + '</pre>';
+    const dir = p.includes('/') ? p.slice(0, p.lastIndexOf('/') + 1) : '';
+    $('doc').querySelectorAll('a[href]').forEach(a => {   // 문서 안 상대 경로 링크는 저장소 파일로
+      const h = a.getAttribute('href'); if (/^(https?:|#|mailto:)/.test(h)) return;
+      const q = decodeURIComponent(h).replace(/^\.\//, ''); a.href = /\.(md|py|ps1|mjs)$/.test(q) ? GH + enc(dir + q) : url(dir + q); a.target = '_blank';
+    });
+    $('doc').scrollTop = 0;
+  } catch (err) { $('doc').innerHTML = `<div class="err">문서를 불러오지 못했습니다. <a href="${GH + enc(p)}">GitHub에서 보기</a></div>`; }
+});
+$('rclose').onclick = () => $('reader').classList.remove('on');
+$('reader').addEventListener('click', e => { if (e.target.id === 'reader') $('reader').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('reader').classList.remove('on'); });
+
+main();
+</script>
+</body>
+</html>
